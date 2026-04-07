@@ -1,14 +1,15 @@
 .my-orders-page {
-  min-height: calc(100vh - 70px);
+  min-height: calc(100vh - 124px);
   padding-bottom: 60px;
+  background: #fff;
 }
 
 .orders-tabs {
   display: flex;
   gap: 4px;
-  background: var(--bg-card);
+  background: var(--bg-secondary);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   padding: 4px;
   margin-bottom: 32px;
   max-width: 400px;
@@ -19,17 +20,17 @@
 .orders-tab {
   flex: 1;
   padding: 10px 16px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   transition: all var(--transition-base);
 }
 
 .orders-tab.active {
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  color: white;
+  background: var(--primary);
+  color: #fff;
 }
 
 .order-list {
@@ -41,9 +42,9 @@
 }
 
 .order-card {
-  background: var(--bg-card);
+  background: #fff;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   padding: 24px;
   display: flex;
   gap: 20px;
@@ -51,13 +52,12 @@
 }
 
 .order-card:hover {
-  border-color: var(--border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .order-card-image {
   width: 100px;
   height: 100px;
-  border-radius: var(--radius-md);
   overflow: hidden;
   flex-shrink: 0;
   background: var(--bg-secondary);
@@ -74,16 +74,18 @@
 }
 
 .order-card-details h3 {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
   margin-bottom: 6px;
+  color: var(--text-primary);
 }
 
 .order-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 0.82rem;
+  font-size: 13px;
   color: var(--text-muted);
   margin-bottom: 8px;
 }
@@ -103,16 +105,16 @@
 }
 
 .order-price {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--gold);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 /* Design request cards */
 .design-req-card {
-  background: var(--bg-card);
+  background: #fff;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   padding: 24px;
 }
 
@@ -125,7 +127,6 @@
 .design-req-images img {
   width: 80px;
   height: 80px;
-  border-radius: var(--radius-md);
   object-fit: cover;
   border: 1px solid var(--border);
 }
@@ -139,11 +140,11 @@
 
 .design-req-info p {
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 14px;
 }
 
 .design-req-type {
-  font-size: 0.78rem;
+  font-size: 12px;
   color: var(--text-muted);
   margin-top: 4px;
 }

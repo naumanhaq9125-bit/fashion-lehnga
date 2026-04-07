@@ -6,6 +6,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 // Components
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLayout from "./components/AdminLayout";
 
@@ -37,47 +38,63 @@ const RootRedirect = () => {
 
 function AppContent() {
   const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
 
   return (
     <>
       {user && <Navbar />}
-      <Routes>
-        {/* Public */}
-        <Route path="/login" element={<LoginPage />} />
+      <main style={{ paddingTop: user ? (isAdmin ? '70px' : '124px') : '0' }}>
+        <Routes>
+          {/* Public */}
+          <Route path="/login" element={<LoginPage />} />
 
-        {/* Customer Routes */}
-        <Route path="/" element={<RootRedirect />} />
-        <Route path="/category/:categoryType/fabrics" element={
-          <ProtectedRoute><FabricSelectPage /></ProtectedRoute>
-        } />
-        <Route path="/category/:categoryType/fabric/:fabricType" element={
-          <ProtectedRoute><ProductListPage /></ProtectedRoute>
-        } />
-        <Route path="/product/:id" element={
-          <ProtectedRoute><ProductDetailPage /></ProtectedRoute>
-        } />
-        <Route path="/design-from-picture" element={
-          <ProtectedRoute><DesignFromPicPage /></ProtectedRoute>
-        } />
-        <Route path="/my-orders" element={
-          <ProtectedRoute><MyOrdersPage /></ProtectedRoute>
-        } />
+          {/* Customer Routes */}
+          <Route path="/" element={<RootRedirect />} />
+          <Route path="/category/:categoryType/fabrics" element={
+            <ProtectedRoute><FabricSelectPage /></ProtectedRoute>
+          } />
+          <Route path="/category/:categoryType/fabric/:fabricType" element={
+            <ProtectedRoute><ProductListPage /></ProtectedRoute>
+          } />
+          <Route path="/product/:id" element={
+            <ProtectedRoute><ProductDetailPage /></ProtectedRoute>
+          } />
+          <Route path="/design-from-picture" element={
+            <ProtectedRoute><DesignFromPicPage /></ProtectedRoute>
+          } />
+          <Route path="/my-orders" element={
+            <ProtectedRoute><MyOrdersPage /></ProtectedRoute>
+          } />
 
-        {/* Admin Routes */}
-        <Route path="/admin" element={
-          <ProtectedRoute adminOnly><AdminLayout /></ProtectedRoute>
-        }>
-          <Route index element={<AdminDashboard />} />
-          <Route path="products" element={<AdminProducts />} />
-          <Route path="orders" element={<AdminOrders />} />
-          <Route path="design-requests" element={<AdminDesignRequests />} />
-          <Route path="vendors" element={<AdminVendors />} />
-          <Route path="purchase-orders" element={<AdminPurchaseOrders />} />
-        </Route>
+          {/* Admin Routes */}
+          <Route path="/admin" element={
+            <ProtectedRoute adminOnly><AdminLayout /></ProtectedRoute>
+          }>
+            <Route index element={<AdminDashboard />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="orders" element={<AdminOrders />} />
+            <Route path="design-requests" element={<AdminDesignRequests />} />
+            <Route path="vendors" element={<AdminVendors />} />
+            <Route path="purchase-orders" element={<AdminPurchaseOrders />} />
+          </Route>
 
-        {/* Catch all */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          {/* Catch all */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      {user && !isAdmin && <Footer />}
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
     </>
   );
 }
@@ -87,18 +104,6 @@ function App() {
     <Router>
       <AuthProvider>
         <AppContent />
-        <ToastContainer
-          position="top-right"
-          autoClose={3000}
-          hideProgressBar={false}
-          newestOnTop
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-          theme="dark"
-        />
       </AuthProvider>
     </Router>
   );

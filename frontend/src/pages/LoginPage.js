@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { GiDiamondRing } from "react-icons/gi";
 import { HiMail, HiLockClosed, HiUser } from "react-icons/hi";
 import "./LoginPage.css";
 
@@ -50,10 +49,7 @@ const LoginPage = () => {
       <div className="login-container">
         <div className="login-card">
           <div className="login-header">
-            <div className="login-logo">
-              <GiDiamondRing />
-            </div>
-            <h1><span>Fashion House</span></h1>
+            <h1>Fashion House</h1>
             <p>Premium Bridal Collection</p>
           </div>
 
@@ -81,7 +77,7 @@ const LoginPage = () => {
                 <div className="input-wrapper">
                   <HiUser className="input-icon" />
                   <input
-                    className="form-input"
+                    className="form-input login-input"
                     type="text"
                     placeholder="Enter your name"
                     value={name}
@@ -96,7 +92,7 @@ const LoginPage = () => {
               <div className="input-wrapper">
                 <HiMail className="input-icon" />
                 <input
-                  className="form-input"
+                  className="form-input login-input"
                   type="email"
                   placeholder="Enter your email"
                   value={email}
@@ -111,7 +107,7 @@ const LoginPage = () => {
               <div className="input-wrapper">
                 <HiLockClosed className="input-icon" />
                 <input
-                  className="form-input"
+                  className="form-input login-input"
                   type="password"
                   placeholder="Enter your password"
                   value={password}
@@ -123,7 +119,7 @@ const LoginPage = () => {
 
             <button
               type="submit"
-              className="btn btn-gold btn-lg login-submit"
+              className="btn btn-primary btn-lg login-submit"
               disabled={loading}
             >
               {loading ? "Please wait..." : isLogin ? "Sign In" : "Create Account"}

@@ -1,80 +1,117 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { GiDress, GiSewingMachine, GiPhotoCamera } from "react-icons/gi";
-import { HiArrowRight, HiSparkles, HiShieldCheck, HiChatAlt2, HiHeart } from "react-icons/hi";
+import { HiSparkles, HiShieldCheck, HiChatAlt2, HiArrowRight } from "react-icons/hi";
 import "./WelcomePage.css";
 
+const SLIDES = [
+  {
+    subtitle: "Bridal Collection 2025",
+    title: "NEW SEASON",
+    cta: "Shop Now",
+    link: "/category/ready-made/fabrics",
+  },
+  {
+    subtitle: "Customized Designs",
+    title: "YOUR VISION, OUR CRAFT",
+    cta: "Explore",
+    link: "/category/customized/fabrics",
+  },
+  {
+    subtitle: "Design From Picture",
+    title: "BRING YOUR DREAM TO LIFE",
+    cta: "Upload Now",
+    link: "/design-from-picture",
+  },
+];
+
 const WelcomePage = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="welcome-page">
-      {/* Hero */}
-      <section className="welcome-hero">
-        <div className="container">
-          <div className="welcome-hero-badge">
-            <HiSparkles /> Premium Bridal Collection
+      {/* Hero Slider */}
+      <section className="hero-slider">
+        {SLIDES.map((slide, idx) => (
+          <div
+            key={idx}
+            className={`hero-slide ${idx === currentSlide ? "active" : ""}`}
+          >
+            <div className="container hero-slide-content">
+              <div className="hero-text">
+                <span className="hero-subtitle animate-slideUp">{slide.subtitle}</span>
+                <h1 className="hero-title">{slide.title}</h1>
+                <Link to={slide.link} className="btn btn-primary btn-lg hero-cta">
+                  {slide.cta}
+                </Link>
+              </div>
+            </div>
           </div>
-          <h1>
-            Discover Your Dream<br />
-            <span className="gold">Bridal Lehnga</span>
-          </h1>
-          <p>
-            Handcrafted with love, designed for your most special day.
-            Choose from ready-made, customized, or create from your vision.
-          </p>
+        ))}
+        <div className="hero-dots">
+          {SLIDES.map((_, idx) => (
+            <button
+              key={idx}
+              className={`hero-dot ${idx === currentSlide ? "active" : ""}`}
+              onClick={() => setCurrentSlide(idx)}
+            />
+          ))}
         </div>
       </section>
 
-      {/* Categories */}
-      <section className="welcome-categories">
+      {/* Category Banners */}
+      <section className="category-banners">
         <div className="container">
-          <div className="welcome-categories-title">
-            <h2 className="gradient-text">Explore Our Collections</h2>
-            <p>Three ways to find your perfect bridal lehnga</p>
-          </div>
-
-          <div className="categories-grid">
-            <Link to="/category/ready-made/fabrics" className="category-card animate-slideUp">
-              <div className="category-card-visual">
-                <div className="category-card-gradient ready-made">
-                  <GiDress />
-                </div>
+          <div className="banner-grid">
+            <Link to="/category/ready-made/fabrics" className="banner-card">
+              <div className="banner-card-img banner-ready-made">
+                <GiDress className="banner-icon" />
               </div>
-              <div className="category-card-body">
-                <h3>Ready-Made Collection</h3>
-                <p>Browse our exquisite collection of ready-made bridal lehngas. Choose your size and place your order instantly.</p>
-                <span className="category-card-link">
-                  Browse Collection <HiArrowRight />
-                </span>
+              <div className="banner-card-overlay">
+                <div className="banner-card-text">
+                  <span className="banner-card-name">Ready-Made</span>
+                  <span className="banner-card-info">Bridal Collection</span>
+                </div>
+                <div className="banner-card-link">
+                  Shop Now <HiArrowRight />
+                </div>
               </div>
             </Link>
 
-            <Link to="/category/customized/fabrics" className="category-card animate-slideUp" style={{ animationDelay: '0.1s' }}>
-              <div className="category-card-visual">
-                <div className="category-card-gradient customized">
-                  <GiSewingMachine />
-                </div>
+            <Link to="/category/customized/fabrics" className="banner-card">
+              <div className="banner-card-img banner-customized">
+                <GiSewingMachine className="banner-icon" />
               </div>
-              <div className="category-card-body">
-                <h3>Customized Designs</h3>
-                <p>Explore our finest designs and get them tailored with your personal customizations via WhatsApp.</p>
-                <span className="category-card-link">
-                  View Designs <HiArrowRight />
-                </span>
+              <div className="banner-card-overlay">
+                <div className="banner-card-text">
+                  <span className="banner-card-name">Customized</span>
+                  <span className="banner-card-info">Tailored for You</span>
+                </div>
+                <div className="banner-card-link">
+                  Explore <HiArrowRight />
+                </div>
               </div>
             </Link>
 
-            <Link to="/design-from-picture" className="category-card animate-slideUp" style={{ animationDelay: '0.2s' }}>
-              <div className="category-card-visual">
-                <div className="category-card-gradient design-pic">
-                  <GiPhotoCamera />
-                </div>
+            <Link to="/design-from-picture" className="banner-card">
+              <div className="banner-card-img banner-upload">
+                <GiPhotoCamera className="banner-icon" />
               </div>
-              <div className="category-card-body">
-                <h3>Design from Picture</h3>
-                <p>Upload a picture of any lehnga you love. We&apos;ll recreate it exactly or with your custom modifications.</p>
-                <span className="category-card-link">
-                  Upload Design <HiArrowRight />
-                </span>
+              <div className="banner-card-overlay">
+                <div className="banner-card-text">
+                  <span className="banner-card-name">Upload Design</span>
+                  <span className="banner-card-info">From Your Picture</span>
+                </div>
+                <div className="banner-card-link">
+                  Start Now <HiArrowRight />
+                </div>
               </div>
             </Link>
           </div>
@@ -82,7 +119,7 @@ const WelcomePage = () => {
       </section>
 
       {/* Features */}
-      <section className="welcome-features">
+      <section className="features-section">
         <div className="container">
           <div className="features-grid">
             <div className="feature-item">
@@ -108,22 +145,6 @@ const WelcomePage = () => {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="footer">
-        <div className="container">
-          <div className="footer-brand">Fashion House</div>
-          <p>&copy; {new Date().getFullYear()} Fashion House. All rights reserved.</p>
-          <div className="footer-links">
-            <a href="https://wa.me/923152850971" target="_blank" rel="noreferrer">
-              <HiChatAlt2 style={{ marginRight: 4 }} /> WhatsApp
-            </a>
-            <span style={{ color: 'var(--text-muted)' }}>
-              <HiHeart style={{ marginRight: 4 }} /> Made with love
-            </span>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

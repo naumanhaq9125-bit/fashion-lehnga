@@ -1,37 +1,37 @@
 .fabric-page {
-  min-height: calc(100vh - 70px);
+  min-height: calc(100vh - 124px);
   padding-bottom: 60px;
+  background: #fff;
 }
 
 .fabric-back {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-size: 14px;
   padding: 8px 0;
-  margin-top: 24px;
+  margin-top: 20px;
   transition: color var(--transition-base);
   cursor: pointer;
   background: none;
 }
 
 .fabric-back:hover {
-  color: var(--gold);
+  color: var(--primary);
 }
 
 .fabric-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 24px;
+  gap: 30px;
   margin-top: 16px;
 }
 
 .fabric-card {
   position: relative;
-  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--bg-card);
+  background: #fff;
   border: 1px solid var(--border);
   cursor: pointer;
   transition: all 0.4s ease;
@@ -40,13 +40,11 @@
 }
 
 .fabric-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--gold);
-  box-shadow: var(--shadow-gold);
+  box-shadow: var(--shadow-lg);
 }
 
 .fabric-card-visual {
-  height: 160px;
+  height: 180px;
   position: relative;
   overflow: hidden;
 }
@@ -57,37 +55,43 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 3rem;
-  color: rgba(255, 255, 255, 0.15);
-  transition: transform 0.4s ease;
+  font-size: 3.5rem;
+  color: rgba(255, 255, 255, 0.3);
+  transition: transform 0.9s ease;
 }
 
 .fabric-card:hover .fabric-card-bg {
-  transform: scale(1.15) rotate(5deg);
+  transform: scale(1.1);
 }
-
-.fabric-card-bg:nth-child(1) { background: linear-gradient(135deg, #2D1B3D, #5E2D5E); }
 
 .fabric-card-body {
   padding: 20px;
 }
 
 .fabric-card-body h3 {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
   margin-bottom: 4px;
+  color: var(--text-primary);
 }
 
 .fabric-card-body p {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 13px;
 }
 
-/* Each fabric type gets a unique gradient */
-.fabric-0 .fabric-card-bg { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
-.fabric-1 .fabric-card-bg { background: linear-gradient(135deg, #2d1b3d, #4a1942, #6b2d5b); }
-.fabric-2 .fabric-card-bg { background: linear-gradient(135deg, #1b2d1b, #2d5e2d, #1a5e3b); }
-.fabric-3 .fabric-card-bg { background: linear-gradient(135deg, #3d2d1b, #5e4a2d, #8b6a1a); }
-.fabric-4 .fabric-card-bg { background: linear-gradient(135deg, #1b1b3d, #2d2d5e, #4a3d8b); }
-.fabric-5 .fabric-card-bg { background: linear-gradient(135deg, #3d1b1b, #5e2d2d, #8b1a1a); }
-.fabric-6 .fabric-card-bg { background: linear-gradient(135deg, #1b3d3d, #2d5e5e, #1a8b7a); }
+/* Fabric gradients */
+.fabric-0 .fabric-card-bg { background: linear-gradient(135deg, #2c3e50, #3498db); }
+.fabric-1 .fabric-card-bg { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+.fabric-2 .fabric-card-bg { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+.fabric-3 .fabric-card-bg { background: linear-gradient(135deg, #d35400, #e67e22); }
+.fabric-4 .fabric-card-bg { background: linear-gradient(135deg, #2c3e80, #717fe0); }
+.fabric-5 .fabric-card-bg { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+.fabric-6 .fabric-card-bg { background: linear-gradient(135deg, #16a085, #1abc9c); }
+
+@media (max-width: 575px) {
+  .fabric-grid {
+    grid-template-columns: 1fr;
+  }
+}
